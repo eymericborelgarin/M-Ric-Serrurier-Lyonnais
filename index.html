@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M'Ric Serrurier Lyonnais | Dépannage serrurerie Lyon & Est Lyonnais</title>
+  <meta name="description" content="Serrurier dépannage à Lyon et Est Lyonnais (Meyzieu). Intervention rapide, tarifs transparents. Porte claquée, cylindre européen, ouverture par perçage, remplacement." />
+
+  <style>
+    :root{
+      --bg:#0A090B;
+      --text:#F2F2F2;
+      --muted:#C9C9C9;
+
+      --red:#C9150C;
+      --gold:#FAD55A;
+      --gold2:#E6B845;
+      --silver:#EAEAEA;
+
+      --line:rgba(255,255,255,.12);
+      --shadow: 0 18px 44px rgba(0,0,0,.65);
+      --radius:18px;
+      --max:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; color:var(--text);}
+    body{
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(201,21,12,.22), transparent 55%),
+        radial-gradient(850px 520px at 90% 10%, rgba(250,213,90,.16), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+
+    /* HEADER */
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(10,9,11,.82);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      padding:14px 24px; max-width:var(--max); margin:0 auto;
+    }
+
+    .brand{
+      display:flex; gap:16px; align-items:center;
+      font-weight:900; letter-spacing:.2px;
+      min-width:0;
+    }
+
+    /* ✅ LOGO PLUS GRAND + PLUS VISIBLE */
+    .brand img{
+      width:104px;              /* plus grand sur PC */
+      height:auto;
+      object-fit:contain;
+      border-radius:16px;
+      background:#000;
+      border:2px solid rgba(250,213,90,.35);
+      box-shadow: 0 18px 44px rgba(0,0,0,.70);
+    }
+    .brand .name{font-size:16px; line-height:1.05;}
+    .brand .sub{color:var(--muted); font-size:12px; font-weight:800; margin-top:4px;}
+
+    @media(max-width:700px){
+      .brand img{width:84px;}   /* plus grand aussi sur mobile */
+      .brand .name{font-size:15px;}
+    }
+
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .navlinks a{
+      opacity:.92; text-decoration:none; padding:8px 10px; border-radius:12px;
+      font-weight:800; font-size:14px;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06);}
+
+    .cta{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+
+    .btn{
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+      padding:12px 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      text-decoration:none; font-weight:950;
+      cursor:pointer;
+      white-space:nowrap; /* ✅ empêche les retours à la ligne */
+    }
+    .btn:hover{background:rgba(255,255,255,.10)}
+
+    .btn.call{
+      border-color: rgba(250,213,90,.35);
+      background: rgba(250,213,90,.10);
+      white-space:nowrap;        /* ✅ numéro sur une seule ligne */
+      flex:0 0 auto;
+    }
+
+    .btn.primary{
+      border:none;
+      color:#1b1300;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      box-shadow: 0 12px 28px rgba(250,213,90,.18);
+    }
+    .btn.primary:hover{filter:brightness(1.03)}
+
+    /* HERO */
+    .hero{padding:22px 0 12px;}
+    .heroBanner{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      background:#000;
+    }
+    .heroBanner::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.14) 100%),
+        url("./hero-lyon.png");
+      background-size:cover;
+      background-position:center;
+      filter:saturate(1.05) contrast(1.05);
+      transform:scale(1.02);
+    }
+    .heroInner{
+      position:relative;
+      padding:26px 22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media(max-width:920px){.heroInner{grid-template-columns:1fr}}
+
+    .h1{font-size:40px; line-height:1.06; margin:0 0 10px; letter-spacing:-.8px;}
+    @media(max-width:520px){.h1{font-size:34px}}
+    .lead{color:#f0f0f0; font-size:17px; line-height:1.55; margin:0 0 14px; opacity:.95;}
+
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 14px;}
+    .badge{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      padding:8px 10px;
+      border-radius:999px;
+      color:#f4f4f4;
+      font-weight:900;
+      font-size:13px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(0,0,0,.40), rgba(0,0,0,.18));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+    }
+    .card h3{margin:0 0 10px;}
+
+    .kpi{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
+    .mini{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      font-weight:950;
+      color:var(--gold);
+    }
+    .mini span{
+      display:block;
+      color:#e0e0e0;
+      font-size:13px;
+      opacity:.95;
+      font-weight:800;
+      margin-top:4px;
+    }
+
+    section{padding:16px 0;}
+    .section-title{font-size:24px; margin:0 0 10px;}
+    .section-sub{color:var(--muted); margin:0 0 14px; line-height:1.55;}
+
+    .cols{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px;}
+    @media(max-width:920px){.cols{grid-template-columns:1fr}}
+    .service h4{margin:0 0 6px;}
+    .service p{margin:0; color:var(--muted); line-height:1.5;}
+
+    /* TABLE */
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .table th,.table td{padding:14px 14px; border-bottom:1px solid rgba(255,255,255,.10); vertical-align:top;}
+    .table th{
+      background: linear-gradient(90deg, rgba(201,21,12,.35), rgba(0,0,0,.15));
+      text-align:left; font-size:13px; letter-spacing:.3px; text-transform:uppercase;
+      color: var(--silver);
+    }
+    .table tr:last-child td{border-bottom:none;}
+    .price{font-weight:950; color:var(--gold);}
+
+    .note{color:var(--muted); font-size:13px; line-height:1.55;}
+    .divider{height:1px; background:rgba(255,255,255,.12); margin:14px 0;}
+
+    footer{padding:30px 0 60px; color:var(--muted);}
+    .small{font-size:12px; opacity:.92; line-height:1.55;}
+
+    /* Mobile bar */
+    .mobilebar{
+      display:none;
+      position:fixed;
+      left:14px; right:14px; bottom:14px;
+      z-index:50;
+      gap:10px;
+    }
+    .mobilebar a{flex:1}
+    @media(max-width:700px){
+      .navlinks{display:none;}
+      .mobilebar{display:flex;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="./logo.png" alt="Logo M'Ric Serrurier Lyonnais" />
+        <div>
+          <div class="name">M'Ric Serrurier Lyonnais</div>
+          <div class="sub">Dépannage serrurerie • Meyzieu • Est Lyonnais</div>
+        </div>
+      </div>
+
+      <nav class="navlinks" aria-label="Navigation">
+        <a href="#services">Services</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#zone">Zone</a>
+        <a href="#methode">Méthode</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <!-- ✅ Numéro jamais coupé -->
+        <a class="btn call" href="tel:+33679849201">📞 06 79 84 92 01</a>
+        <a class="btn primary" href="#contact">Devis / SMS</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroBanner">
+        <div class="heroInner">
+          <div>
+            <h1 class="h1">Serrurier dépannage à Lyon & Est Lyonnais.<br/>Tarifs clairs. Appel direct.</h1>
+            <p class="lead">
+              Porte claquée, clé perdue, cylindre à remplacer, serrure à sécurité.
+              Intervention autour de <b>Meyzieu</b>. Le prix est annoncé avant d’agir.
+            </p>
+
+            <div class="badges">
+              <span class="badge">✅ Prix annoncés</span>
+              <span class="badge">✅ Devis sur place</span>
+              <span class="badge">✅ Intervention soignée</span>
+              <span class="badge">✅ Transparence</span>
+            </div>
+
+            <div class="cta" style="gap:12px; flex-wrap:wrap;">
+              <a class="btn primary" href="tel:+33679849201">📞 Appeler 06 79 84 92 01</a>
+              <a class="btn" href="#tarifs">Voir les tarifs</a>
+              <a class="btn" href="sms:+33679849201?body=Bonjour%20M%E2%80%99Ric%2C%20j%E2%80%99ai%20besoin%20d%C3%A9pannage.%20Commune%3A%20____%20%7C%20Situation%3A%20____%20%7C%20Photo%20possible.">Envoyer un SMS</a>
+            </div>
+
+            <p class="note" style="margin-top:12px; color:#ededed;">
+              Par SMS : commune + situation (porte claquée / clé perdue / serrure cassée) + photo si possible.
+            </p>
+          </div>
+
+          <aside class="card" aria-label="Résumé tarifs">
+            <h3>Tarifs rapides</h3>
+            <div class="divider"></div>
+
+            <div class="kpi">
+              <div class="mini">49,90 €<span>Ouverture porte claquée</span></div>
+              <div class="mini">79,90 €<span>Déplacement forfaitaire</span></div>
+              <div class="mini">+30%<span>Après 19h et samedi</span></div>
+              <div class="mini">+90%<span>Après 21h, dim. & jours fériés</span></div>
+            </div>
+
+            <p class="note" style="margin-top:12px; color:#e7e7e7;">
+              <b>Majoration non cumulable.</b><br/>
+              Produits au tarif public fournisseur, avec <b>garantie constructeur</b> (souvent 1 an, selon le fabricant).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Le classique, fait proprement. Pas de flou, pas de surprise.</p>
+
+      <div class="cols">
+        <div class="service card">
+          <h4>🚪 Porte claquée</h4>
+          <p>Ouverture non destructive quand c'est possible. Pas de perçage pour une porte simplement claquée.</p>
+        </div>
+        <div class="service card">
+          <h4>🔑 Clé perdue</h4>
+          <p>Ouverture par perçage + remplacement du cylindre (sécurité). Annoncé et validé avant intervention.</p>
+        </div>
+        <div class="service card">
+          <h4>🛠️ Cylindre européen</h4>
+          <p>Remplacement standard / renforcé. Modèles spéciaux sur diagnostic et devis.</p>
+        </div>
+        <div class="service card">
+          <h4>🧰 Serrure & dépannage</h4>
+          <p>Réglage, réparation ou remplacement selon l'état, avec explication claire.</p>
+        </div>
+        <div class="service card">
+          <h4>🛡️ Sécurité</h4>
+          <p>Blindage de porte à partir de <b>1 000 €</b> (plaque acier sur pivot). Devis gratuit après diagnostic.</p>
+        </div>
+        <div class="service card">
+          <h4>✅ Pourquoi moi</h4>
+          <p>Tarifs transparents, intervention soignée, priorité au non destructif quand c'est possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tarifs">
+      <h2 class="section-title">Tarifs transparents</h2>
+      <p class="section-sub">Si une ouverture destructive est nécessaire, elle est <b>annoncée et validée</b> avant d'intervenir.</p>
+
+      <table class="table" role="table" aria-label="Tableau des tarifs">
+        <thead>
+          <tr>
+            <th>Prestation</th>
+            <th>Détail</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Déplacement</b></td>
+            <td>Forfait déplacement (zone locale)</td>
+            <td class="price">79,90 €</td>
+          </tr>
+          <tr>
+            <td><b>Porte claquée</b></td>
+            <td>Ouverture non destructive (pas de perçage si porte simplement claquée)</td>
+            <td class="price">49,90 €</td>
+          </tr>
+          <tr>
+            <td><b>Ouverture par perçage</b></td>
+            <td>Hors porte claquée. Perçage + remplacement (annoncé et validé avant)</td>
+            <td class="price">Selon cylindre</td>
+          </tr>
+          <tr>
+            <td>• Cylindre européen standard</td>
+            <td>Perçage + remplacement</td>
+            <td class="price">80,90 €</td>
+          </tr>
+          <tr>
+            <td>• Cylindre européen renforcé</td>
+            <td>Perçage + remplacement</td>
+            <td class="price">149,90 €</td>
+          </tr>
+          <tr>
+            <td>• Cylindres spéciaux</td>
+            <td>Sur diagnostic et devis</td>
+            <td class="price">Devis</td>
+          </tr>
+          <tr>
+            <td><b>Majoration (non cumulable)</b></td>
+            <td>+30% après 19h et le samedi • +90% après 21h, dimanche & jours fériés</td>
+            <td class="price">Selon horaire</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note" style="margin-top:12px;">
+        <b>Garantie :</b> produits (cylindres, serrures) vendus au tarif public fournisseur et couverts par la <b>garantie constructeur</b> (généralement 1 an, selon le fabricant).
+      </p>
+    </section>
+
+    <section id="methode">
+      <h2 class="section-title">Méthode</h2>
+      <p class="section-sub">Simple, carré, efficace.</p>
+
+      <div class="card">
+        <p style="margin:0; line-height:1.7; color:var(--muted);">
+          <b style="color:var(--text);">1) Diagnostic sur place + explication claire.</b><br/>
+          <b style="color:var(--text);">2) Prix annoncé</b> avant intervention (validé par vous).<br/>
+          <b style="color:var(--text);">3) Intervention</b> propre, priorité au non destructif quand c'est possible.<br/>
+          <b style="color:var(--text);">4) Clé perdue :</b>
+          « Lorsqu'une clé est perdue, la sécurité du logement est considérée comme compromise. Je privilégie donc une ouverture par perçage suivie du remplacement du cylindre, afin de garantir une solution fiable et durable. »
+        </p>
+      </div>
+    </section>
+
+    <section id="zone">
+      <h2 class="section-title">Zone d'intervention</h2>
+      <p class="section-sub">Meyzieu et Est Lyonnais en priorité. Lyon selon disponibilité.</p>
+      <div class="card">
+        <p style="margin:0; line-height:1.7; color:var(--muted);">
+          <b style="color:var(--text);">Zones :</b> Meyzieu, Décines, Jonage, Chassieu, Genas, Vaulx-en-Velin, Bron, Villeurbanne, Lyon (selon créneau).
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Appel direct ou SMS.</p>
+
+      <div class="cols" style="grid-template-columns: 1.2fr .8fr;">
+        <div class="card">
+          <h3 style="margin-top:0;">📞 Appeler</h3>
+          <a class="btn primary" href="tel:+33679849201">06 79 84 92 01</a>
+
+          <div class="divider"></div>
+
+          <h3>💬 SMS</h3>
+          <p class="note">Commune + situation + photo si possible.</p>
+          <a class="btn" href="sms:+33679849201?body=Bonjour%20M%E2%80%99Ric%2C%20j%E2%80%99ai%20besoin%20d%C3%A9pannage.%20Commune%3A%20____%20%7C%20Situation%3A%20____%20%7C%20Photo%20possible.">Envoyer un SMS</a>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🧾 Infos utiles</h3>
+          <ul style="margin:0; padding-left:18px; color:var(--muted); line-height:1.7;">
+            <li><b style="color:var(--text);">Porte claquée</b> : clé à l'intérieur ?</li>
+            <li><b style="color:var(--text);">Clé perdue</b> : perçage + remplacement (sécurité).</li>
+            <li><b style="color:var(--text);">Serrure cassée</b> : photo + marque si visible.</li>
+            <li>Majoration selon tranche horaire (non cumulable).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="divider"></div>
+      <p style="margin:0;"><b style="color:var(--text);">M'Ric Serrurier Lyonnais</b> • Dépannage serrurerie • Tarifs transparents</p>
+      <p class="small" style="margin-top:10px;">
+        Mentions : prix affichés pour prestations décrites. En cas de spécificité (porte blindée, cylindre spécial, accès complexe), devis proposé avant intervention.
+      </p>
+    </footer>
+  </main>
+
+  <div class="mobilebar">
+    <a class="btn primary" href="tel:+33679849201">📞 Appeler</a>
+    <a class="btn call" href="sms:+33679849201?body=Bonjour%20M%E2%80%99Ric%2C%20j%E2%80%99ai%20besoin%20d%C3%A9pannage.%20Commune%3A%20____%20%7C%20Situation%3A%20____%20%7C%20Photo%20possible.">💬 SMS</a>
+  </div>
+</body>
+</html>
